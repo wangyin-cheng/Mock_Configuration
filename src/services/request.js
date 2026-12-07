@@ -85,26 +85,24 @@ const axiosResponse = {
     error: (error) => {
         const { response, code } = error;
         if (axios.isCancel(error)) {
-            console.error('repeated request: ' + error.message);
-        } else {
-            // handle error code
-        }
-        // 接口请求异常统一处理
-        if (code === 'ECONNABORTED') {
-            // Timeout error
-            console.log('Timeout error', code);
+            return Promise.reject(error);
         }
         if (response) {
-            // 请求已发出，但是不在2xx的范围
-            // 对返回的错误进行一些处理
-            return Promise.reject(checkStatus(response));
-        } else {
-            // 处理断网的情况
-            // eg:请求超时或断网时，更新state的network状态
-            // network状态在app.vue中控制着一个全局的断网提示组件的显示隐藏
-            // 关于断网组件中的刷新重新获取数据，会在断网组件中说明
-            console.log('断网了~');
+            const body = response.data;
+            if (body && typeof body === 'object' && Object.prototype.hasOwnProperty.call(body, 'message')) {
+                return Promise.reject(body);
+            }
+            const statusResult = checkStatus(response);
+            return Promise.reject({
+                success: false,
+                message: statusResult.msg || '请求失败',
+                data: null
+            });
         }
+        if (code === 'ECONNABORTED') {
+            return Promise.reject({ success: false, message: '请求超时', data: null });
+        }
+        return Promise.reject({ success: false, message: '网络异常', data: null });
     }
 };
 
@@ -128,6 +126,7 @@ export default function request(
         timeout = TIMEOUT,
         prefix = '',
         data = {},
+        params,
         headers = {},
         dataType = 'json'
     }
@@ -137,37 +136,29 @@ export default function request(
         'Content-Type': 'application/json; charset=UTF-8',
         ...headers
     };
+    const httpMethod = String(method || 'post').toLowerCase();
     const defaultConfig = {
         baseURL,
         url,
-        method,
-        params: data,
-        data,
+        method: httpMethod,
         timeout,
         headers: formatHeaders,
         responseType: dataType
     };
 
-    if (method === 'get') {
+    // GET / DELETE 用查询参数。PUT / POST 可同时带查询参数和 JSON 正文。
+    if (httpMethod === 'get' || httpMethod === 'delete') {
+        defaultConfig.params = params == null ? data : params;
         defaultConfig.data = {};
     } else {
-        defaultConfig.params = {};
-
-        const contentType = headers['Content-Type'];
-
-        if (typeof contentType !== 'undefined') {
-            if (contentType.indexOf('multipart') !== -1) {
-                // 类型 `multipart/form-data;`
-                defaultConfig.data = data;
-            } else if (contentType.indexOf('json') !== -1) {
-                // 类型 `application/json`
-                // 服务器收到的raw body(原始数据) '{name:'jhon',sex:'man'}'（普通字符串）
-                defaultConfig.data = JSON.stringify(data);
-            } else {
-                // 类型 `application/x-www-form-urlencoded`
-                // 服务器收到的raw body(原始数据) name=homeway&key=nokey
-                defaultConfig.data = Qs.stringify(data);
-            }
+        defaultConfig.params = params || {};
+        const contentType = formatHeaders['Content-Type'] || '';
+        if (contentType.indexOf('multipart') !== -1) {
+            defaultConfig.data = data;
+        } else if (contentType.indexOf('json') !== -1) {
+            defaultConfig.data = JSON.stringify(data == null ? {} : data);
+        } else {
+            defaultConfig.data = Qs.stringify(data);
         }
     }
 
