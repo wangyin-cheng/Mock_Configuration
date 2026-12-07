@@ -1,32 +1,47 @@
 <template>
-  <div class="html-wrapper" v-html="htmlContent">
+  <div class="welcome-page">
+    <h1>欢迎使用柜台 Mock 服务管理台</h1>
+    <p>在这里维护柜台功能号的 mock 数据。新增、修改和删除保存后立即生效。</p>
+    <el-button type="primary" @click="goList">进入接口列表</el-button>
   </div>
 </template>
 
 <script>
-import {marked} from "marked";
-
 export default {
   // eslint-disable-next-line vue/multi-word-component-names
   name: 'Welcome',
-  data() {
-    return {
-      htmlContent: ''
-    }
-  },
-  mounted() {
-    this.initPage()
-  },
   methods: {
-    initPage() {
-      this.htmlContent = marked.parse('# Marked in Node.js\n\nRendered by **marked**.');
+    goList() {
+      this.$router.push('/home')
     }
   }
 }
 </script>
 
 <style scoped lang="less">
-.html-wrapper {
-  padding: 10px 15px;
+.welcome-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 40px 24px;
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #303133;
+  }
+
+  p {
+    margin: 0 0 28px;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+    color: #606266;
+  }
 }
 </style>

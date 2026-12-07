@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <TopComponents />
-    <div class="app-main com-clear-float">
+    <div class="app-main">
       <div class="menu-warp">
         <NavMenu />
       </div>
@@ -25,23 +25,25 @@ export default {
 </script>
 <style lang="less" scoped>
 .app-main {
+  display: flex;
   width: 100%;
   height: calc(100% - 50px);
-  position: relative;
   box-sizing: border-box;
 
   .menu-warp {
     width: 220px;
-    float: left;
+    height: 100%;
+    flex-shrink: 0;
     background: white;
   }
 
   .router-main {
-    width: calc(100% - 220px);
-    float: right;
+    flex: 1;
+    min-width: 0;
     height: 100%;
     background: #f0f2f5;
     padding: 10px;
+    box-sizing: border-box;
 
     .view {
       background: white;
