@@ -332,6 +332,9 @@ export default {
       this.originFileName = this.fileName;
       this.originIndex = this.recordIndex;
       this.form = this.createEmptyForm(this.mode === 'create');
+      if (this.mode === 'create' && this.fileName) {
+        this.form.fileName = this.fileName;
+      }
       this.$nextTick(() => {
         if (this.$refs.form) this.$refs.form.clearValidate();
       });
