@@ -10,6 +10,11 @@ const routes = [
     component: () => import(/* webpackChunkName: "home" */ '@views/HomeView.vue')
   },
   {
+    path: '/files',
+    name: 'files',
+    component: () => import(/* webpackChunkName: "files" */ '@views/FileView.vue')
+  },
+  {
     path: '/about',
     name: 'about',
     // route level code-splitting

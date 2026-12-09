@@ -4,6 +4,10 @@
       <i class="el-icon-document"></i>
       <span>接口列表</span>
     </el-menu-item>
+    <el-menu-item index="/files">
+      <i class="el-icon-folder"></i>
+      <span>文件管理</span>
+    </el-menu-item>
   </el-menu>
 </template>
 

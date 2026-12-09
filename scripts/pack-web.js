@@ -35,7 +35,7 @@ execFileSync('tar', ['-a', '-c', '-f', zipPath, '-C', distDir, '.'], {
   stdio: 'inherit'
 })
 
-const backendWeb = path.resolve(root, '../Mock/trade-mock/web')
+const backendWeb = path.resolve(root, '../trade-mock/web')
 fs.rmSync(backendWeb, { recursive: true, force: true })
 fs.cpSync(distDir, backendWeb, { recursive: true })
 console.log(`已同步到后端发布目录：${backendWeb}`)

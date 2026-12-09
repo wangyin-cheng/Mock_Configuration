@@ -1,6 +1,6 @@
 {
   "name": "mock-configuration",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -9,9 +9,11 @@
     "pack": "vue-cli-service build && node scripts/pack-web.js"
   },
   "dependencies": {
+    "codemirror": "^5.65.18",
     "core-js": "^3.8.3",
     "element-ui": "^2.15.9",
     "vue": "^2.6.14",
+    "vue-codemirror": "^4.0.6",
     "vue-router": "^3.5.1",
     "vuex": "^3.6.2",
     "yarn": "^1.22.22"
