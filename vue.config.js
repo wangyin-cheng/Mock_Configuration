@@ -10,18 +10,7 @@ module.exports = {
     productionSourceMap: false,
     // webpack-dev-server 相关配置
     devServer: {
-        port: 3000,
-        // 代理示例 https://webpack.docschina.org/configuration/dev-server/#devserver-proxy
-        proxy: {
-            '/local/api': {
-                target: 'http://10.188.136.94:10000/g/hspf-shelf-svr/v',
-                ws: true,
-                changeOrigin: true, // 是否允许跨域
-                pathRewrite: {
-                    '^/local/api': ''
-                }
-            }
-        }
+        port: 3000
     },
     css: {
         loaderOptions: {

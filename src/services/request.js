@@ -60,12 +60,6 @@ const axiosConfig = {
         // removePending(config);
         // 将当前请求添加到 pending 中
         // addPending(config);
-        // 以下代码，鉴权token,可根据具体业务增删。
-        // demo示例:
-        if (config['url'].indexOf('operatorQry') !== -1) {
-            config.headers['accessToken'] =
-                'de4738c67e1bb450be71b660f0716aa4675860cec1ff9bc23d800efb40519cf3';
-        }
         return config;
     },
     error: (error) => Promise.reject(error)
